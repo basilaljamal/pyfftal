@@ -60,6 +60,25 @@ def irfft(x, n=None, axis=-1, norm="backward", *, workers=None, overwrite_x=None
     )
 
 
+def fft2(x, s=None, axes=(-2, -1), norm="backward", *, workers=None, overwrite_x=None):
+    """Compute a two-dimensional discrete Fourier Transform."""
+    return _DEFAULT_FFT.fft2(
+        x, s=s, axes=axes, norm=norm, workers=workers, overwrite_x=overwrite_x
+    )
+
+
+def ifft2(x, s=None, axes=(-2, -1), norm="backward", *, workers=None, overwrite_x=None):
+    """Compute a two-dimensional inverse discrete Fourier Transform."""
+    return _DEFAULT_FFT.ifft2(
+        x, s=s, axes=axes, norm=norm, workers=workers, overwrite_x=overwrite_x
+    )
+
+
+def fftshift(x, axes=None):
+    """Shift the zero-frequency component to the center of the spectrum."""
+    return _DEFAULT_FFT.fftshift(x, axes=axes)
+
+
 __all__ = [
     "FFT",
     "FFTAL",
@@ -69,4 +88,7 @@ __all__ = [
     "ifft",
     "rfft",
     "irfft",
+    "fft2",
+    "ifft2",
+    "fftshift",
 ]

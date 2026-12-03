@@ -138,6 +138,10 @@ class FFT:
             x, s=s, axes=axes, norm=norm, workers=workers, overwrite_x=overwrite_x
         )
 
+    def fftshift(self, x: Any, axes: int | tuple[int, ...] | None = None) -> Any:
+        """Shift the zero-frequency component to the center of the spectrum."""
+        return self._backend.fftshift(x, axes=axes)
+
     def fftn(self, x: Any, s: tuple[int, ...] | None = None,
              axes: tuple[int, ...] | None = None, norm: str = "backward",
              *, workers: int | None = None, overwrite_x: bool | None = None) -> Any:

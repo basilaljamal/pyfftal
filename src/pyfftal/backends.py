@@ -36,6 +36,9 @@ class BaseBackend:
     def ifft(self, x, n=None, axis=-1, norm="backward", **kwargs):
         raise NotImplementedError
 
+    def fftshift(self, x, axes=None, **kwargs):
+        return np.fft.fftshift(x, axes=axes)
+
 
 class SciPyBackend(BaseBackend):
     """SciPy FFT backend."""
@@ -377,6 +380,9 @@ class CuPyBackend(BaseBackend):
 
     def ifftn(self, x, s=None, axes=None, norm="backward", **kwargs):
         return self._result(self._fft.ifftn(self._array(x), s=s, axes=axes, norm=norm))
+
+    def fftshift(self, x, axes=None, **kwargs):
+        return self._result(self._fft.fftshift(self._array(x), axes=axes))
 
 
 class OpenCLBackend(BaseBackend):

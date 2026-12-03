@@ -6,7 +6,10 @@ from pyfftal import (
     FFTAL,
     available_backends,
     fft,
+    fft2,
+    fftshift,
     ifft,
+    ifft2,
     system_check,
 )
 
@@ -34,6 +37,18 @@ def test_multidimensional_fft():
 def test_module_convenience_functions():
     x = np.array([1.0, 2.0, 3.0])
     np.testing.assert_allclose(ifft(fft(x)), x, atol=1e-12)
+
+
+def test_module_2d_convenience_functions_and_fftshift():
+    x = np.arange(12).reshape(3, 4)
+    transformed = fft2(x)
+    np.testing.assert_allclose(transformed, np.fft.fft2(x))
+    np.testing.assert_allclose(ifft2(transformed), x, atol=1e-12)
+    np.testing.assert_array_equal(fftshift(transformed), np.fft.fftshift(transformed))
+    np.testing.assert_array_equal(
+        FFT("scipy").fftshift(transformed, axes=0),
+        np.fft.fftshift(transformed, axes=0),
+    )
 
 
 def test_alias_and_availability():

@@ -106,6 +106,8 @@ Common and backend-specific options:
 ## API
 
 The `FFT` class exposes `fft`, `ifft`, `rfft`, `irfft`, `fft2`, `ifft2`,
-`fftn`, and `ifftn`. Parameters follow the corresponding SciPy and NumPy
-names where practical. Full API documentation is included in Python
-docstrings using the NumPy documentation style.
+`fftn`, `ifftn`, and `fftshift`. Module-level convenience functions include
+`fft2`, `ifft2`, and `fftshift` in addition to the one-dimensional transforms.
+Parameters follow the corresponding SciPy and NumPy names where practical.
+Full API documentation is included in Python docstrings using the NumPy
+documentation style.
